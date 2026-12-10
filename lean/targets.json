@@ -24,6 +24,30 @@
           "value": "猜想从修正项的取值范围及形式指数的整数系数条件出发，确定每个正指数素数幂处的修正值。同一个素数 $p$ 的各次正整数幂处，修正值恒为 $p-1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound applies at n equal to one and forces a(1) to be zero. The exponent constant is zero independently of a(0). The exponential constant is one. The conclusion includes prime two and exponent one.",
+        "correspondence": {
+          "conclusion": "For each prime and each positive exponent, the correction at the corresponding prime power equals the integer value of the prime minus one.",
+          "correspondence": "The outer Lean binder is universal. The conjunction of the two source conditions implies the guarded equality for all natural primes and positive natural exponents.",
+          "definitions": "The correction sequence is integer-valued. At positive degree n the rational exponent coefficient is the quotient of n squared minus a(n) by n. The exponent has zero constant coefficient.",
+          "hypotheses": "At each positive index n the correction lies between zero inclusive and n exclusive. Every coefficient of the displayed formal exponential is an embedded integer.",
+          "reviewer": "site-review-cz9tGaoIU02tFl9OGHCmg7Y9OtKT2gCMbQdYwRRdVnM",
+          "scope": "This is the square-weight prime-power assertion. The archive separately records general weights, uniqueness on positive indices, a closed composite-index formula and existence.",
+          "source_statement": "The approved A384819 entry gives the defining condition in NAME, the starting index in OFFSET and its sole conjecture in COMMENTS."
+        },
+        "dependencies": "The frozen target uses Mathlib for series, formal substitution, exponential, coefficient extraction and primality. The proof adapter cites a separate fixed TrureTuring declaration.",
+        "domains": "The source uses positive integer indices and integer corrections. Lean extends the sequence domain to naturals, uses rational series coefficients and states the correction equality in integers.",
+        "evidence": {
+          "audit_sha256": "cec664c6bf01bf02775aefca61ed36d48db77c0acfc43399a7a29d092f905f2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81ed7773763998c6956a3d67e686d362e546d00eb98b5ce061ee469799a65f3f"
+        },
+        "nonvacuity": "The archived proof in prose, lines 148–161, constructs bounded corrections by least residues and an integral Euler product, witnessing the defining condition in NAME.",
+        "preparer": "site-publication-12fce30e935596a85031b48cb138ec62562c9ace",
+        "reviewer": "site-review-cz9tGaoIU02tFl9OGHCmg7Y9OtKT2gCMbQdYwRRdVnM",
+        "source_sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7",
+        "target_digest": "680f208428062457b82f1955aea01647e8c818d8a620447cf3b631e66bf79601"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "12fce30e935596a85031b48cb138ec62562c9ace",
         "sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "680f208428062457b82f1955aea01647e8c818d8a620447cf3b631e66bf79601"
     }
   }
