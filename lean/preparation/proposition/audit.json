@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds force a(1) to be zero. The condition on the index permits any integer value at index zero.",
+      "clause": "sequence-domain-and-positive-bounds",
+      "conclusion": "The bounds feed the implication that fixes the correction at every positive prime power.",
+      "definitions": "The inequalities give the half-open interval with lower endpoint zero included and upper endpoint n excluded. The index is cast to an integer for comparison.",
+      "dependencies": "Mathlib supplies natural indexing and the cast of a natural number to an integer for comparison.",
+      "hypotheses": "Integer-valuedness is part of the sequence type. The two pointwise bounds form the first conjunct of the premise.",
+      "nonvacuity": "Archive lines 148–161 construct a witness by taking the least nonnegative residue modulo each positive index and obtaining an integral exponential.",
+      "quantifiers": "The outer binder ranges over all integer-valued sequences on natural numbers. The bound applies separately to every natural index at least one.",
+      "scope_and_credit": "Hanna’s NAME gives the bounds. OFFSET fixes the starting index, and the resulting bounds govern every sequence admitted by COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent has zero constant coefficient by construction. Each denominator at a positive degree is a nonzero rational.",
+      "clause": "formal-rational-exponential",
+      "conclusion": "The implication uses integrality of the displayed exponential to infer the prime-power correction values.",
+      "definitions": "PowerSeries.mk builds the rational series with positive-degree coefficient (n squared minus a(n)) divided by n. Substitution into PowerSeries.exp forms the displayed F_a.",
+      "dependencies": "Mathlib provides the series constructor, substitution and formal exponential. The zero constant coefficient makes each composition coefficient a finite sum.",
+      "hypotheses": "The integrality premise refers to the formal exponential of this specific series, with its square weight and subtraction.",
+      "nonvacuity": "The archived prose construction gives an integer Euler product with the same constant coefficient and scaled logarithmic derivative as this exponential.",
+      "quantifiers": "The formal sum covers all positive natural indices. The exponential is formed separately for each sequence a in the outer binder.",
+      "scope_and_credit": "A384819 NAME and EXAMPLE give this precise formula. The cross-referenced A384820 gives the coefficients of the resulting exponential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent constant yields constant coefficient one for the exponential, so degree zero has integer witness one.",
+      "clause": "zero-degree-and-unused-index",
+      "conclusion": "The conclusion evaluates a at a positive index because every positive power of a prime is positive.",
+      "definitions": "The zero branch of the series constructor fixes the constant coefficient of the exponent. The other branch uses the source rule at every positive index.",
+      "dependencies": "The coefficient constructor explicitly guards index zero, and positivity of the conclusion index follows from natural primality and the exponent guard.",
+      "hypotheses": "Only positive indices have pointwise bounds on a. The all-degrees integrality premise pertains to the exponential that results from the zero-constant input.",
+      "nonvacuity": "The witness in archive lines 148–161 extends from positive indices to natural indices by assigning any integer at zero.",
+      "quantifiers": "The universal binder permits any integer at index zero. The bounds and the uses of a in the exponent and conclusion refer to positive indices.",
+      "scope_and_credit": "The zero clause implements the positive starting index in Hanna’s NAME and OFFSET. The unconstrained extension is a Lean indexing convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has witness one. The witnesses are signed integers, with no coefficient positivity condition.",
+      "clause": "coefficientwise-integrality",
+      "conclusion": "Pointwise bounds and coefficientwise integrality together imply the correction equality at each positive prime power.",
+      "definitions": "PowerSeries.coeff extracts the rational coefficient. Equality with the cast of z encodes membership in the image of the integers.",
+      "dependencies": "The predicate uses Mathlib coefficient extraction and integer-to-rational coercion, fully stated in the frozen target.",
+      "hypotheses": "The integrality condition governs all coefficients of F_a, the formal exponential with the specified square-weight exponent.",
+      "nonvacuity": "The prose Euler product at archive lines 148–161 has integral coefficients in every degree, supplying a witness to the premise.",
+      "quantifiers": "Each natural degree k has an integer witness z for its coefficient in the rationals. The witness may vary with k.",
+      "scope_and_credit": "NAME specifies integral coefficients. EXAMPLE displays some coefficients and links to the companion sequence A384820.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes p equal to two and r equal to one, excludes exponent zero, and gives no upper cutoff.",
+      "clause": "all-positive-prime-powers",
+      "conclusion": "The conclusion is the positive equality a(p raised to r) equals p minus one, in the direction asserted in COMMENTS.",
+      "definitions": "Nat.Prime denotes a natural prime. The power p raised to r is a natural index, and p is cast to an integer before subtraction.",
+      "dependencies": "Mathlib provides natural powers and Nat.Prime. The independent proof submission will cite the fixed TrureTuring theorem result.",
+      "hypotheses": "The equality uses both NAME conditions and the local guards on primality and positivity, as indicated by the implication arrows.",
+      "nonvacuity": "The archived existence argument supplies a sequence satisfying the premise, and both prime and positive-exponent parameter domains are inhabited.",
+      "quantifiers": "For every qualifying a and every natural pair p and r, the final arrows require primality of p and positivity of r before asserting the equality.",
+      "scope_and_credit": "Hanna proposed this sole COMMENTS conjecture. TrureTuring formalized the full square-weight assertion. The archive locates the adjacent questions separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81ed7773763998c6956a3d67e686d362e546d00eb98b5ce061ee469799a65f3f",
+  "repository": "lean4human/L4H-20261210-115013-FB67-hanna-a384819-prime-power-correction",
+  "reviewer_operation": "site-review-cz9tGaoIU02tFl9OGHCmg7Y9OtKT2gCMbQdYwRRdVnM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A384819 NAME at line 131 supplies both positive-index bounds and the specified square-weight integral series condition. OFFSET at lines 181–184 fixes the start index. The sole COMMENTS conjecture at lines 197–200 gives the equality for every prime and positive exponent. The frozen README lines 5–15 and 23 preserve every condition. Target.lean lines 4–12 express both premises and the forward implication. EXAMPLE and CROSSREFS contextualize A384820 as the coefficient sequence. The archive identifies the separate questions outside this source conjecture.",
+  "source_digest": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7",
+  "target_id": "proposition"
+}
