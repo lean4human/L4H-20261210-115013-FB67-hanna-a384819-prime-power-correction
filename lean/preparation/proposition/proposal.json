@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a=(a(n))_{n\\ge 1}$ be any integer sequence with $0\\le a(n)<n$ for every $n\\ge 1$.",
+      "id": "sequence-domain-and-positive-bounds",
+      "lean_fragment": "  ∀ a : ℕ → ℤ,\n    ((∀ n : ℕ, 1 ≤ n → 0 ≤ a n ∧ a n < (n : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that the formal power series in $\\mathbb{Q}[[x]]$\n\n$$\nF_a(x)=\\exp\\!\\left(\\sum_{n\\ge 1}\\frac{n^2-a(n)}{n}\\,x^n\\right)\n$$",
+      "id": "formal-rational-exponential",
+      "lean_fragment": "          (PowerSeries.subst\n            (PowerSeries.mk fun n =>\n              if n = 0 then 0 else ((n : ℚ) ^ 2 - (a n : ℚ)) / (n : ℚ))\n            (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series in the exponent has zero coefficient in degree $0$, so the exponential is formal. In Lean, $a$ is indexed by the natural numbers, with $a(0)$ arbitrary and unused.",
+      "id": "zero-degree-and-unused-index",
+      "lean_fragment": "if n = 0 then 0 else ((n : ℚ) ^ 2 - (a n : ℚ)) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition on $F_a$ means $[x^k]F_a(x)\\in\\mathbb{Z}$ for every $k\\ge 0$.",
+      "id": "coefficientwise-integrality",
+      "lean_fragment": "      (∀ k : ℕ, ∃ z : ℤ,\n        PowerSeries.coeff k\n          (PowerSeries.subst\n            (PowerSeries.mk fun n =>\n              if n = 0 then 0 else ((n : ℚ) ^ 2 - (a n : ℚ)) / (n : ℚ))\n            (PowerSeries.exp ℚ)) = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has integer coefficients. Prove that for every prime $p$ and every integer $r\\ge 1$,\n\n$$\na(p^r)=p-1.\n$$",
+      "id": "all-positive-prime-powers",
+      "lean_fragment": "∀ (p r : ℕ), Nat.Prime p → 1 ≤ r → a (p ^ r) = (p : ℤ) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-12fce30e935596a85031b48cb138ec62562c9ace",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target captures the entire COMMENTS conjecture as a positive implication for every qualifying square-weight correction sequence and every positive power of every prime.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A384819. The TrureTuring contributors proved the corresponding Lean statement in HannaPrimePowerCorrection.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "OEIS A384819 asks how pointwise bounds on a correction sequence and integrality of its formal exponential constrain the values at prime powers.",
+      "statement": "Let $a=(a(n))_{n\\ge 1}$ be any integer sequence with $0\\le a(n)<n$ for every $n\\ge 1$. Assume that the formal power series in $\\mathbb{Q}[[x]]$\n\n$$\nF_a(x)=\\exp\\!\\left(\\sum_{n\\ge 1}\\frac{n^2-a(n)}{n}\\,x^n\\right)\n$$\n\nhas integer coefficients. Prove that for every prime $p$ and every integer $r\\ge 1$,\n\n$$\na(p^r)=p-1.\n$$",
+      "title": "Hanna’s prime-power correction conjecture (OEIS A384819)"
+    },
+    "zh": {
+      "contribution": "Lean 目标把 COMMENTS 栏的完整猜想写成正向蕴涵，覆盖满足平方权重条件的所有整数修正数列以及所有素数的各次正整数幂。",
+      "credit": "原猜想由 Paul D. Hanna 载于 OEIS A384819。TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HannaPrimePowerCorrection.result 中给出形式化证明。",
+      "motivation": "OEIS A384819 以逐项取值范围及形式指数的整数系数条件限制修正数列，并询问这些条件如何决定素数幂位置的取值。",
+      "statement": "设 $a=(a(n))_{n\\ge 1}$ 是任意整数数列，且对每个 $n\\ge 1$ 都满足 $0\\le a(n)<n$。假设 $\\mathbb{Q}[[x]]$ 中的形式幂级数\n\n$$\nF_a(x)=\\exp\\!\\left(\\sum_{n\\ge 1}\\frac{n^2-a(n)}{n}\\,x^n\\right)\n$$\n\n的每个系数都是整数。证明对任意素数 $p$ 和任意整数 $r\\ge 1$，都有\n\n$$\na(p^r)=p-1.\n$$",
+      "title": "Hanna 素数幂修正值猜想（OEIS A384819）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115013-FB67-hanna-a384819-prime-power-correction",
+  "review_scope": {
+    "boundary_cases": "The bound applies at n equal to one and forces a(1) to be zero. The exponent constant is zero independently of a(0). The exponential constant is one. The conclusion includes prime two and exponent one.",
+    "correspondence": {
+      "conclusion": "For each prime and each positive exponent, the correction at the corresponding prime power equals the integer value of the prime minus one.",
+      "correspondence": "The outer Lean binder is universal. The conjunction of the two source conditions implies the guarded equality for all natural primes and positive natural exponents.",
+      "definitions": "The correction sequence is integer-valued. At positive degree n the rational exponent coefficient is the quotient of n squared minus a(n) by n. The exponent has zero constant coefficient.",
+      "hypotheses": "At each positive index n the correction lies between zero inclusive and n exclusive. Every coefficient of the displayed formal exponential is an embedded integer.",
+      "reviewer": "site-review-cz9tGaoIU02tFl9OGHCmg7Y9OtKT2gCMbQdYwRRdVnM",
+      "scope": "This is the square-weight prime-power assertion. The archive separately records general weights, uniqueness on positive indices, a closed composite-index formula and existence.",
+      "source_statement": "The approved A384819 entry gives the defining condition in NAME, the starting index in OFFSET and its sole conjecture in COMMENTS."
+    },
+    "dependencies": "The frozen target uses Mathlib for series, formal substitution, exponential, coefficient extraction and primality. The proof adapter cites a separate fixed TrureTuring declaration.",
+    "domains": "The source uses positive integer indices and integer corrections. Lean extends the sequence domain to naturals, uses rational series coefficients and states the correction equality in integers.",
+    "nonvacuity": "The archived proof in prose, lines 148–161, constructs bounded corrections by least residues and an integral Euler product, witnessing the defining condition in NAME.",
+    "preparer": "site-publication-12fce30e935596a85031b48cb138ec62562c9ace",
+    "reviewer": "site-review-cz9tGaoIU02tFl9OGHCmg7Y9OtKT2gCMbQdYwRRdVnM",
+    "source_sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7",
+    "target_digest": "680f208428062457b82f1955aea01647e8c818d8a620447cf3b631e66bf79601"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A384819, approved revision 14, sole COMMENTS line “Conjecture: a(p^n) = p - 1 when p is prime for n >= 1.” The defining condition is in NAME and the starting index in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A384819. The TrureTuring contributors proved the full statement in D5.S3.Arith.Congruence.HannaPrimePowerCorrection.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "12fce30e935596a85031b48cb138ec62562c9ace",
+    "sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7"
+  },
+  "source_digest": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7",
+  "sources": {
+    "README.md": {
+      "sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℤ,\n    ((∀ n : ℕ, 1 ≤ n → 0 ≤ a n ∧ a n < (n : ℤ)) ∧\n      (∀ k : ℕ, ∃ z : ℤ,\n        PowerSeries.coeff k\n          (PowerSeries.subst\n            (PowerSeries.mk fun n =>\n              if n = 0 then 0 else ((n : ℚ) ^ 2 - (a n : ℚ)) / (n : ℚ))\n            (PowerSeries.exp ℚ)) = (z : ℚ))) →\n      ∀ (p r : ℕ), Nat.Prime p → 1 ≤ r → a (p ^ r) = (p : ℤ) - 1\n",
+    "state": "preparing",
+    "target_digest": "680f208428062457b82f1955aea01647e8c818d8a620447cf3b631e66bf79601"
+  },
+  "target_id": "proposition"
+}
