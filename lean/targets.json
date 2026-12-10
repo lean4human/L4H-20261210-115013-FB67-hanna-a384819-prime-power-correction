@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115013-FB67-hanna-a384819-prime-power-correction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a=(a(n))_{n\\ge 1}$ be any integer sequence with $0\\le a(n)<n$ for every $n\\ge 1$. Assume that the formal power series in $\\mathbb{Q}[[x]]$\n\n$$\nF_a(x)=\\exp\\!\\left(\\sum_{n\\ge 1}\\frac{n^2-a(n)}{n}\\,x^n\\right)\n$$\n\nhas integer coefficients. Prove that for every prime $p$ and every integer $r\\ge 1$,\n\n$$\na(p^r)=p-1.\n$$",
+          "title": "Hanna’s prime-power correction conjecture (OEIS A384819)",
+          "value": "The conjecture determines the exact correction at every positive prime power from the bounds on $a(n)$ and integrality of the formal exponential. It asserts that the value stays equal to $p-1$ along each prime-power chain."
+        },
+        "zh": {
+          "statement": "设 $a=(a(n))_{n\\ge 1}$ 是任意整数数列，且对每个 $n\\ge 1$ 都满足 $0\\le a(n)<n$。假设 $\\mathbb{Q}[[x]]$ 中的形式幂级数\n\n$$\nF_a(x)=\\exp\\!\\left(\\sum_{n\\ge 1}\\frac{n^2-a(n)}{n}\\,x^n\\right)\n$$\n\n的每个系数都是整数。证明对任意素数 $p$ 和任意整数 $r\\ge 1$，都有\n\n$$\na(p^r)=p-1.\n$$",
+          "title": "Hanna 素数幂修正值猜想（OEIS A384819）",
+          "value": "猜想从修正项的取值范围及形式指数的整数系数条件出发，确定每个正指数素数幂处的修正值。同一个素数 $p$ 的各次正整数幂处，修正值恒为 $p-1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A384819, approved revision 14, sole COMMENTS line “Conjecture: a(p^n) = p - 1 when p is prime for n >= 1.” The defining condition is in NAME and the starting index in OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A384819. The TrureTuring contributors proved the full statement in D5.S3.Arith.Congruence.HannaPrimePowerCorrection.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "12fce30e935596a85031b48cb138ec62562c9ace",
+        "sha256": "7c8b923889f9e3f3a61712a57b061b6b3ec713292524754403c745e2764af1a7"
+      },
+      "state": "preparing",
+      "target_digest": "680f208428062457b82f1955aea01647e8c818d8a620447cf3b631e66bf79601"
+    }
+  }
 }
